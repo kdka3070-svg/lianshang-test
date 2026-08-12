@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基线（避免移动端点击高亮/字体回退影响视觉） */
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-brand-50 text-ink-900 antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  input, select, textarea, button {
+    @apply font-sans;
+  }
+  /* 数字输入框去掉上下箭头 */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* 通用组件类 */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5
+           rounded-2xl bg-brand-500 text-white font-medium
+           px-5 py-3 shadow-soft
+           transition active:scale-[0.98] active:bg-brand-600
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5
+           rounded-2xl bg-white text-ink-700 font-medium
+           px-5 py-3 border border-brand-100
+           transition active:scale-[0.98] active:bg-brand-50
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .field-label {
+    @apply block text-sm font-medium text-ink-700 mb-1.5;
+  }
+  .field-hint {
+    @apply text-xs text-ink-500 mt-1;
+  }
+  .field-input {
+    @apply w-full rounded-xl border border-brand-100 bg-white
+           px-4 py-3 text-base text-ink-900
+           placeholder:text-ink-300
+           focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200
+           transition;
+  }
+  .field-select {
+    @apply field-input appearance-none bg-no-repeat bg-right pr-10;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3e%3cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23A8A1B0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+    background-position: right 1rem center;
+    background-size: 12px 8px;
+  }
+  .field-radio {
+    @apply flex items-center gap-3 rounded-xl border border-brand-100 bg-white
+           px-4 py-3 cursor-pointer transition
+           hover:border-brand-300;
+  }
+  .field-radio-active {
+    @apply border-brand-400 bg-brand-50 ring-2 ring-brand-200;
+  }
+  .step-dot {
+    @apply h-2 flex-1 rounded-full bg-brand-100 transition;
+  }
+  .step-dot-active {
+    @apply bg-brand-500;
+  }
+  .disclaimer-bar {
+    @apply fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur
+           border-t border-brand-100 text-center text-[11px] leading-snug
+           text-ink-500 py-2 px-3;
+  }
+  .watermark {
+    @apply pointer-events-none select-none text-brand-200/60 font-display
+           text-xs tracking-widest;
+  }
+  .paywall-card {
+    @apply rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700
+           text-white p-6 shadow-soft;
+  }
+}
