@@ -6,7 +6,7 @@ import Privacy from "./routes/Privacy";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/lianshang-test">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/form" element={<Form />} />
